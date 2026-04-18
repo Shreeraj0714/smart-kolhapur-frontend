@@ -1,0 +1,705 @@
+/* =========================================
+   SMART KOLHAPUR - MASTER STYLESHEET
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #22c55e;
+  --bg-dark: #0f172a;
+  --bg-darker: #0d0d0d;
+}
+
+body, html {
+  margin: 0; padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-darker);
+  color: white;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   1. HOME PAGE - IMMERSIVE HERO
+   ========================================= */
+.immersive-bg { position: relative; width: 100vw; height: 100vh; background-size: cover; background-position: center; display: flex; flex-direction: column; }
+.bg-gradient { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 40%, rgba(13,13,13,1) 100%); z-index: 1; }
+.premium-nav { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 30px 50px; }
+.logo-group { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 2px; color: rgba(255,255,255,0.7); font-weight: 600; }
+.nav-signup-btn { padding: 8px 30px; border: 1px solid rgba(255,255,255,0.4); border-radius: 30px; color: white; text-decoration: none; font-size: 14px; backdrop-filter: blur(5px); transition: 0.3s; }
+.nav-signup-btn:hover { background: white; color: black; }
+.massive-title { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; text-align: center; font-size: 12vw; font-weight: 700; color: rgba(255,255,255,0.9); margin: 0; letter-spacing: 15px; z-index: 2; text-transform: uppercase; }
+
+/* =========================================
+   2. HOME PAGE - PLACES
+   ========================================= */
+.places-section { padding: 80px 50px; background-color: var(--bg-darker); position: relative; z-index: 10; }
+.gallery-header { text-align: center; margin-bottom: 60px; }
+.gallery-header h2 { font-size: 24px; letter-spacing: 5px; font-weight: 300; margin: 0; color: rgba(255,255,255,0.9); }
+.gallery-header hr { width: 100px; border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 20px auto; }
+.places-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
+.place-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; overflow: hidden; backdrop-filter: blur(10px); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; }
+.place-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); border-color: rgba(34, 197, 94, 0.4); }
+.place-img { height: 220px; background-size: cover; background-position: center; }
+.place-info { padding: 25px; flex-grow: 1; }
+.place-info h3 { margin: 0 0 10px 0; font-size: 1.5rem; color: white; letter-spacing: 1px; }
+.place-info p { margin: 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.6); line-height: 1.6; }
+
+/* =========================================
+   3. SIGNUP PAGE
+   ========================================= */
+.split-body { height: 100vh; overflow: hidden; background-color: var(--bg-dark); }
+.top-back-btn { position: fixed; top: 30px; left: 30px; color: white; font-size: 24px; text-decoration: none; z-index: 100; background: rgba(0, 0, 0, 0.4); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; backdrop-filter: blur(5px); transition: background 0.3s; }
+.top-back-btn:hover { background: var(--primary); }
+.split-layout { display: flex; height: 100vh; width: 100%; }
+.left-story { flex: 6; position: relative; overflow: hidden; }
+.slider-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: background-image 1.5s ease-in-out; }
+.story-overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(to top, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.8) 40%, transparent 100%); }
+.story-content { position: absolute; bottom: 50px; left: 50px; color: white; z-index: 10; max-width: 80%; animation: fadeUp 1s ease-out; }
+.story-content h2 { font-size: 3rem; margin-bottom: 5px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); text-transform: none; letter-spacing: normal; }
+.story-content p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 15px; }
+.ai-insight { display: inline-block; background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.5); padding: 8px 15px; border-radius: 8px; font-size: 0.9rem; color: #86efac; backdrop-filter: blur(5px); }
+.right-form-container { flex: 4; background: var(--bg-dark); display: flex; align-items: center; justify-content: center; padding: 40px; position: relative; }
+.right-form-container::before { content: ""; position: absolute; width: 300px; height: 300px; background: rgba(34, 197, 94, 0.15); filter: blur(100px); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.glass-signup-card { width: 100%; max-width: 400px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 20px; backdrop-filter: blur(20px); z-index: 2; }
+.glass-signup-card h1 { font-size: 1.8rem; margin-bottom: 5px; text-transform: none; letter-spacing: normal; }
+.glass-signup-card .subtitle { font-size: 0.9rem; color: #94a3b8; margin-bottom: 30px; }
+.input-group { margin-bottom: 15px; }
+.input-group input { width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); color: white; border-radius: 10px; font-size: 1rem; outline: none; transition: border-color 0.3s; box-sizing: border-box; }
+.input-group input:focus { border-color: var(--primary); background: rgba(0, 0, 0, 0.4); }
+.join-btn { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 10px; transition: transform 0.2s, background 0.3s; }
+.join-btn:hover { background: #16a34a; transform: translateY(-2px); }
+.form-msg { text-align: center; margin-top: 15px; font-size: 0.9rem; color: #fca5a5; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================
+   4. DASHBOARD - ADVANCED COMMAND CENTER
+   ========================================= */
+.dashboard-body { display: grid; grid-template-columns: 280px 1fr 380px; background: #0b1120; height: 100vh; overflow: hidden; color: white; }
+
+/* Left Sidebar */
+.dash-sidebar { background: rgba(15, 23, 42, 0.8); border-right: 1px solid rgba(255,255,255,0.05); padding: 30px; display: flex; flex-direction: column; backdrop-filter: blur(20px); }
+.dash-logo { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; letter-spacing: 2px; color: #22c55e; margin-bottom: 40px; }
+.nav-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px; }
+.nav-links a { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; padding: 12px 15px; border-radius: 10px; transition: 0.3s; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+
+/* Gamification */
+.gamification-card { margin-top: auto; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; border: 1px solid rgba(255, 215, 0, 0.2); text-align: center; }
+.points-label { font-size: 0.85rem; color: #94a3b8; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+.gamification-card h3 { color: #ffd700; font-size: 2.2rem; margin: 5px 0 15px 0; }
+.level-badge { background: rgba(34, 197, 94, 0.2); color: #22c55e; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; border: 1px solid rgba(34, 197, 94, 0.4); margin-bottom: 15px; }
+.progress-container { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #22c55e); border-radius: 10px; transition: width 0.5s ease; }
+.next-level-text { font-size: 0.75rem; color: #64748b; margin: 0; }
+
+/* Center Main Console */
+.dash-main { padding: 40px 60px; overflow-y: auto; }
+.main-header h1 { font-size: 2.5rem; margin-bottom: 5px; text-transform: none; letter-spacing: normal;}
+.main-header p { color: #94a3b8; margin-bottom: 40px; }
+.advanced-report-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 20px; }
+
+.upload-dropzone { height: 150px; border: 2px dashed rgba(255,255,255,0.2); border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94a3b8; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden; background: rgba(0,0,0,0.1); }
+.upload-dropzone:hover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
+.upload-dropzone i { font-size: 2rem; margin-bottom: 10px; }
+.upload-dropzone img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+
+.location-bar input { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; padding: 15px; box-sizing: border-box; }
+.text-area-wrapper { position: relative; }
+.text-area-wrapper textarea { width: 100%; height: 120px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; padding: 15px; padding-right: 50px; resize: none; font-family: inherit; box-sizing: border-box;}
+.text-area-wrapper textarea:focus { border-color: #22c55e; outline: none; }
+.mic-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #ef4444; font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+.mic-btn:hover { transform: scale(1.1); }
+.mic-btn.recording { animation: pulse 1s infinite; }
+.submit-btn { width: 100%; padding: 15px; background: #22c55e; color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+.submit-btn:hover { background: #16a34a; transform: translateY(-2px); }
+
+@keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.7; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Right Side Pulse */
+.dash-right { background: rgba(15, 23, 42, 0.5); border-left: 1px solid rgba(255,255,255,0.05); padding: 30px; overflow-y: auto; }
+.dash-right h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: #cbd5e1; margin-top: 0; margin-bottom: 30px; }
+.live-feed-grid { display: flex; flex-direction: column; gap: 15px; }
+.issue-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border-left: 4px solid #3b82f6; }
+.status { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;}
+.status.pending { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.5); }
+.status.resolved { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5); }
+.ai-box { margin-top: 15px; background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 8px; font-size: 13px; color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Delete Button */
+.delete-btn { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: #64748b; font-size: 1.2rem; cursor: pointer; transition: 0.3s; padding: 5px; border-radius: 5px; }
+.delete-btn:hover { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+/* =========================================
+   5. REAL LEADERBOARD MODAL
+   ========================================= */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: #0f172a; border: 1px solid rgba(255,215,0,0.3); padding: 30px; border-radius: 15px; width: 400px; max-width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.8); position: relative; color: white; }
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; color: #94a3b8; cursor: pointer; transition: 0.3s; }
+.close-btn:hover { color: #ef4444; }
+.modal-content h2 { margin-top: 0; display: flex; align-items: center; gap: 10px; font-size: 1.5rem; }
+.leaderboard-list { list-style: none; padding: 0; margin: 20px 0 0 0; display: flex; flex-direction: column; gap: 10px;}
+.leaderboard-list li { display: flex; justify-content: space-between; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; border-left: 3px solid #22c55e; font-weight: 500; }
+.leaderboard-list li:nth-child(1) { border-left-color: #ffd700; background: rgba(255,215,0,0.1); font-weight: 700; color: #ffd700;} 
+.leaderboard-list li:nth-child(2) { border-left-color: #c0c0c0; background: rgba(192,192,192,0.1);} 
+.leaderboard-list li:nth-child(3) { border-left-color: #cd7f32; background: rgba(205,127,50,0.1);} 
+
+/* =========================================
+   6. MAP & CATEGORY STYLES
+   ========================================= */
+.custom-select { width: 100%; padding: 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; font-family: inherit; font-size: 1rem; outline: none; cursor: pointer; appearance: none; }
+.custom-select:focus { border-color: #22c55e; }
+.custom-select optgroup { background: #0f172a; color: #cbd5e1; font-weight: bold; }
+.custom-select option { background: #1e293b; color: white; padding: 10px; }
+
+.location-wrapper { display: flex; flex-direction: column; gap: 10px; }
+.interactive-map { height: 350px; width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); z-index: 1; background: #1e293b; }
+.leaflet-control-zoom a { background: #1e293b !important; color: white !important; border-color: #334155 !important; }
+
+/* =========================================
+   1. HOME PAGE - IMMERSIVE HERO
+   ========================================= */
+
+.immersive-bg {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.bg-gradient {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 40%, rgba(13,13,13,1) 100%);
+    z-index: 1;
+}
+
+.premium-nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+}
+
+.nav-signup-btn {
+    padding: 8px 30px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.nav-signup-btn:hover {
+    background: white;
+    color: black;
+}
+
+.massive-title {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    text-align: center;
+    font-size: 12vw;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+    letter-spacing: 15px;
+    z-index: 2;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   2. HOME PAGE - PLACES & INFO SECTION
+   ========================================= */
+
+.places-section {
+    padding: 80px 50px;
+    background-color: var(--bg-darker);
+    position: relative;
+    z-index: 10;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.gallery-header h2 {
+    font-size: 24px;
+    letter-spacing: 5px;
+    font-weight: 300;
+    margin: 0;
+    color: rgba(255,255,255,0.9);
+}
+
+.gallery-header hr {
+    width: 100px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    margin: 20px auto;
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.place-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.place-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.place-img {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+.place-info {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.place-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.place-info p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* =========================================
+   3. SIGNUP PAGE (SPLIT STORY LAYOUT)
+   ========================================= */
+
+.split-body {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+}
+
+.top-back-btn {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.4);
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+  transition: background 0.3s;
+}
+
+.top-back-btn:hover { background: var(--primary); }
+
+.split-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.left-story {
+  flex: 6;
+  position: relative;
+  overflow: hidden;
+}
+
+.slider-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 1.5s ease-in-out;
+}
+
+.story-overlay {
+  position: absolute;
+  bottom: 0; left: 0; width: 100%; height: 60%;
+  background: linear-gradient(to top, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.8) 40%, transparent 100%);
+}
+
+.story-content {
+  position: absolute;
+  bottom: 50px; left: 50px;
+  color: white; z-index: 10; max-width: 80%;
+  animation: fadeUp 1s ease-out;
+}
+
+.story-content h2 { font-size: 3rem; margin-bottom: 5px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); text-transform: none; letter-spacing: normal; }
+.story-content p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 15px; }
+
+.ai-insight {
+  display: inline-block;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #86efac;
+  backdrop-filter: blur(5px);
+}
+
+.right-form-container {
+  flex: 4;
+  background: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+}
+
+.right-form-container::before {
+  content: "";
+  position: absolute;
+  width: 300px; height: 300px;
+  background: rgba(34, 197, 94, 0.15);
+  filter: blur(100px);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.glass-signup-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  z-index: 2;
+}
+
+.glass-signup-card h1 { font-size: 1.8rem; margin-bottom: 5px; text-transform: none; letter-spacing: normal; }
+.glass-signup-card .subtitle { font-size: 0.9rem; color: #94a3b8; margin-bottom: 30px; }
+
+.input-group { margin-bottom: 15px; }
+.input-group input {
+  width: 100%; padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white; border-radius: 10px; font-size: 1rem;
+  outline: none; transition: border-color 0.3s; box-sizing: border-box;
+}
+.input-group input:focus { border-color: var(--primary); background: rgba(0, 0, 0, 0.4); }
+
+.join-btn {
+  width: 100%; padding: 15px;
+  background: var(--primary);
+  color: white; border: none; border-radius: 10px;
+  font-size: 1.1rem; font-weight: 600; cursor: pointer;
+  margin-top: 10px; transition: transform 0.2s, background 0.3s;
+}
+.join-btn:hover { background: #16a34a; transform: translateY(-2px); }
+
+.form-msg { text-align: center; margin-top: 15px; font-size: 0.9rem; color: #fca5a5; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   4. ADVANCED COMMAND CENTER (DASHBOARD)
+   ========================================= */
+
+.dashboard-body {
+    display: grid;
+    grid-template-columns: 280px 1fr 380px; /* 3-Column Layout */
+    background: #0b1120;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* --- Left Sidebar --- */
+.dash-sidebar {
+    background: rgba(15, 23, 42, 0.8);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(20px);
+}
+
+.dash-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #22c55e;
+    margin-bottom: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+/* Gamification UI (Keep existing styling you had, just adapted) */
+.gamification-card { margin-top: auto; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; border: 1px solid rgba(255, 215, 0, 0.2); text-align: center; }
+.points-label { font-size: 0.85rem; color: #94a3b8; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+.gamification-card h3 { color: #ffd700; font-size: 2.2rem; margin: 5px 0 15px 0; }
+.level-badge { background: rgba(34, 197, 94, 0.2); color: #22c55e; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; border: 1px solid rgba(34, 197, 94, 0.4); margin-bottom: 15px; }
+.progress-container { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #22c55e); border-radius: 10px; transition: width 0.5s ease; }
+.next-level-text { font-size: 0.75rem; color: #64748b; margin: 0; }
+
+/* --- Center Main Console --- */
+.dash-main {
+    padding: 40px 60px;
+    overflow-y: auto;
+}
+
+.main-header h1 { font-size: 2.5rem; margin-bottom: 5px; text-transform: none; letter-spacing: normal;}
+.main-header p { color: #94a3b8; margin-bottom: 40px; }
+
+.advanced-report-box {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.upload-dropzone {
+    height: 150px;
+    border: 2px dashed rgba(255,255,255,0.2);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-dropzone:hover { border-color: #22c55e; background: rgba(34,197,94,0.05); }
+.upload-dropzone i { font-size: 2rem; margin-bottom: 10px; }
+.upload-dropzone img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+
+.location-bar {
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn {
+    padding: 12px 20px;
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.action-btn:hover { background: rgba(59, 130, 246, 0.2); }
+.location-bar input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; padding: 0 15px; }
+
+.text-area-wrapper { position: relative; }
+.text-area-wrapper textarea { width: 100%; height: 120px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; padding: 15px; padding-right: 50px; resize: none; font-family: inherit; box-sizing: border-box;}
+.text-area-wrapper textarea:focus { border-color: #22c55e; outline: none; }
+
+.mic-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #ef4444; font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+.mic-btn:hover { transform: scale(1.1); }
+.mic-btn.recording { animation: pulse 1s infinite; }
+
+.submit-btn { width: 100%; padding: 15px; background: #22c55e; color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+.submit-btn:hover { background: #16a34a; transform: translateY(-2px); }
+
+/* --- Right Side Pulse --- */
+.dash-right { background: rgba(15, 23, 42, 0.5); border-left: 1px solid rgba(255,255,255,0.05); padding: 30px; overflow-y: auto; }
+.dash-right h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: #cbd5e1; margin-top: 0; margin-bottom: 30px; }
+
+.live-feed-grid { display: flex; flex-direction: column; gap: 15px; }
+.issue-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border-left: 4px solid #3b82f6; }
+.status { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; background: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;}
+.status.pending { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.5); }
+.status.resolved { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5); }
+.ai-box { margin-top: 15px; background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 8px; font-size: 13px; color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ================================
+   LOGIN TEXT (ONLY ADD THIS)
+   ================================ */
+
+.login-text {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  color: #cbd5f5;
+}
+
+.login-text a {
+  color: #22c55e;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+  color: #16a34a;
+}
+
+
+/* =========================================
+   5. REAL LEADERBOARD MODAL
+   ========================================= */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+
+.modal-content {
+    background: #0f172a; border: 1px solid rgba(255,215,0,0.3);
+    padding: 30px; border-radius: 15px; width: 400px; max-width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8); position: relative;
+    color: white;
+}
+
+.close-btn {
+    position: absolute; top: 15px; right: 20px; font-size: 24px;
+    color: #94a3b8; cursor: pointer; transition: 0.3s;
+}
+.close-btn:hover { color: #ef4444; }
+
+.modal-content h2 { margin-top: 0; display: flex; align-items: center; gap: 10px; font-size: 1.5rem; }
+
+.leaderboard-list { list-style: none; padding: 0; margin: 20px 0 0 0; display: flex; flex-direction: column; gap: 10px;}
+
+.leaderboard-list li {
+    display: flex; justify-content: space-between; background: rgba(255,255,255,0.05);
+    padding: 15px; border-radius: 10px; border-left: 3px solid #22c55e;
+    font-weight: 500;
+}
+
+/* Gold, Silver, Bronze for Top 3 */
+.leaderboard-list li:nth-child(1) { border-left-color: #ffd700; background: rgba(255,215,0,0.1); font-weight: 700; color: #ffd700;} 
+.leaderboard-list li:nth-child(2) { border-left-color: #c0c0c0; background: rgba(192,192,192,0.1);} 
+.leaderboard-list li:nth-child(3) { border-left-color: #cd7f32; background: rgba(205,127,50,0.1);}
+
+
+/* =========================================
+   6. NEW MAP & CATEGORY STYLES
+   ========================================= */
+
+/* Category Dropdown */
+.custom-select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+    appearance: none; /* Removes default arrow to look cleaner */
+}
+.custom-select:focus { border-color: #22c55e; }
+.custom-select optgroup { background: #0f172a; color: #cbd5e1; font-weight: bold; }
+.custom-select option { background: #1e293b; color: white; padding: 10px; }
+
+/* Interactive Map Box */
+.location-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.interactive-map {
+    height: 350px; /* <--- INCREASED THIS FROM 200px */
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 1; /* Keep map beneath dropdowns */
+    background: #1e293b; /* Fallback color */
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Kolhapur - Gov Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+      /* Gov Specific Styles */
+      body { background: #0b1120; color: white; font-family: 'Poppins', sans-serif; margin:0; padding:0; }
+      
+      /* Login Overlay */
+      #gov-login-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0b1120; display: flex; align-items: center; justify-content: center; z-index: 1000; }
+      .gov-login-box { background: #1e293b; padding: 40px; border-radius: 15px; border-top: 4px solid #3b82f6; width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+      .gov-login-box input { width: 100%; padding: 12px; margin-top: 15px; background: #0b1120; border: 1px solid #334155; color: white; border-radius: 8px; box-sizing: border-box; }
+      .gov-login-box button { width: 100%; padding: 12px; margin-top: 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+      
+      /* Dashboard Header */
+      .gov-header { background: #1e293b; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+      .gov-header h1 { margin: 0; font-size: 1.5rem; color: #60a5fa; }
+      
+      /* Main Content */
+      .gov-container { padding: 40px 50px; }
+      .filter-bar { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 30px; display: flex; gap: 15px; align-items: center;}
+      .filter-bar select { padding: 10px; background: #1e293b; color: white; border: 1px solid #334155; border-radius: 5px; }
+      
+      /* Gov Issue Cards */
+      .gov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; }
+      .gov-card { background: #1e293b; padding: 20px; border-radius: 10px; border-left: 4px solid #94a3b8; display: flex; flex-direction: column; gap: 15px;}
+      .gov-card.accepted { border-left-color: #22c55e; }
+      .gov-card.rejected { border-left-color: #ef4444; }
+      
+      .gov-controls { background: #0b1120; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; }
+      .gov-controls input { padding: 8px; background: #1e293b; border: 1px solid #334155; color: white; border-radius: 5px; width: 100%; box-sizing: border-box; }
+      .action-btns { display: flex; gap: 10px; }
+      .btn-accept { background: #22c55e; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; flex: 1;}
+      .btn-reject { background: #ef4444; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; flex: 1;}
+      .btn-resolve { background: #3b82f6; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 5px;}
+  </style>
+</head>
+<body>
+
+  <div id="gov-login-screen">
+      <div class="gov-login-box">
+          <h2>🏛️ Government Portal</h2>
+          <p style="color: #94a3b8; font-size: 14px;">Restricted Access. Enter Unique Gov ID.</p>
+          <input type="text" id="gov-user" placeholder="Unique Gov ID (try: KMC-AUTH-999)">
+          <input type="password" id="gov-pass" placeholder="Password (try: KMC2026)">
+          <button onclick="loginGov()" id="gov-login-btn">Verify Identity</button>
+          <p id="gov-err" style="color: #ef4444; font-size: 14px; display: none; margin-top: 15px;"></p>
+      </div>
+  </div>
+
+  <div id="gov-dashboard-screen" style="display: none;">
+      <header class="gov-header">
+          <h1>Kolhapur Municipal Corporation - Central Command</h1>
+          <a href="/" style="color: white; text-decoration: none;">Log Out</a>
+      </header>
+
+      <div class="gov-container">
+          <div class="filter-bar">
+              <strong><i class="ph ph-funnel"></i> Filter by Area:</strong>
+              <select id="area-filter" onchange="renderGovIssues()">
+                  <option value="ALL">View All Areas</option>
+                  </select>
+          </div>
+
+          <div id="gov-issues-grid" class="gov-grid">
+              </div>
+      </div>
+  </div>
+
+  <script>
+      let allIssues = [];
+
+      // 1. Secure Backend Login
+      async function loginGov() {
+          const govId = document.getElementById("gov-user").value;
+          const pass = document.getElementById("gov-pass").value;
+          const errMsg = document.getElementById("gov-err");
+          const btn = document.getElementById("gov-login-btn");
+
+          btn.innerText = "Verifying...";
+          errMsg.style.display = "none";
+
+          try {
+              // Send credentials to secure backend route we built
+              const res = await fetch("/gov-login-auth", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ gov_id: govId, password: pass })
+              });
+
+              const data = await res.json();
+
+              if (res.status === 200 && data.success) {
+                  // Access Granted!
+                  document.getElementById("gov-login-screen").style.display = "none";
+                  document.getElementById("gov-dashboard-screen").style.display = "block";
+                  fetchGovIssues();
+              } else {
+                  // Access Denied!
+                  btn.innerText = "Verify Identity";
+                  errMsg.innerText = data.message || "Invalid Credentials ❌";
+                  errMsg.style.display = "block";
+              }
+          } catch (error) {
+              btn.innerText = "Verify Identity";
+              errMsg.innerText = "Server Error. Ensure backend is running.";
+              errMsg.style.display = "block";
+          }
+      }
+
+      // 2. Fetch Issues from Server
+      async function fetchGovIssues() {
+          const res = await fetch("/get-issues");
+          allIssues = await res.json();
+          populateAreaFilter();
+          renderGovIssues();
+      }
+
+      // 3. Extract Area Names for Filter Dropdown
+      function populateAreaFilter() {
+          const select = document.getElementById("area-filter");
+          const areas = new Set();
+          
+          allIssues.forEach(issue => {
+              // Extract Area from the string "Location: 📍 Area Name (lat, lon)"
+              const match = issue.description.match(/Location:\s*📍\s*([^\(]+)/);
+              if(match) areas.add(match[1].trim());
+          });
+
+          // Clear existing options except "ALL" to prevent duplicates on refresh
+          select.innerHTML = '<option value="ALL">View All Areas</option>';
+
+          areas.forEach(area => {
+              const opt = document.createElement("option");
+              opt.value = area;
+              opt.innerText = area;
+              select.appendChild(opt);
+          });
+      }
+
+      // 4. Render Issues Grid (Updated with Image Support)
+      function renderGovIssues() {
+          const grid = document.getElementById("gov-issues-grid");
+          const filter = document.getElementById("area-filter").value;
+          grid.innerHTML = "";
+
+          allIssues.forEach(issue => {
+              // Filter logic
+              const match = issue.description.match(/Location:\s*📍\s*([^\(]+)/);
+              const issueArea = match ? match[1].trim() : "Unknown Area";
+              if (filter !== "ALL" && issueArea !== filter) return;
+
+              const card = document.createElement("div");
+              card.className = `gov-card ${issue.status.toLowerCase()}`;
+              
+              // Handle Image Display (Checks if an image was uploaded)
+              // Note: If you're using the base64 preview method, we ensure it shows up here.
+             let imageHtml = '';
+if (issue.image_url && issue.image_url !== "null") {
+                  imageHtml = `<img src="${issue.image_url}" onclick="openImage(this.src)" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:10px; border: 1px solid rgba(255,255,255,0.1); cursor:pointer;">`;
+              }
+
+              card.innerHTML = `
+                  <div style="display: flex; justify-content: space-between;">
+                      <span style="background:#334155; padding: 4px 10px; border-radius: 5px; font-size: 12px;">ID: #${issue.id}</span>
+                      <span style="color: #60a5fa; font-weight: bold;">📍 ${issueArea}</span>
+                  </div>
+                  
+                  ${imageHtml} <p style="margin: 0; font-size: 14px;"><strong>Report:</strong> ${issue.description.split("Location:")[0]}</p>
+
+<div style="font-size: 13px; color: #94a3b8; margin-top:5px;">
+    👤 <strong>${issue.name || "Unknown"}</strong><br>
+    📞 ${issue.phone || "N/A"}<br>
+    📧 ${issue.email || "N/A"}
+</div>
+                  
+                  <div class="gov-controls" style="margin-top:10px;">
+                      <label style="font-size: 12px; color: #94a3b8;">Set ETA (Estimated Time to Fix):</label>
+                      <input type="text" id="eta-${issue.id}" value="${issue.eta === 'Pending Assignment' ? '' : issue.eta}" placeholder="e.g., 24 Hours, Next Week, Dispatched">
+                      
+                      <div class="action-btns">
+                          <button class="btn-accept" onclick="updateIssue(${issue.id}, 'Accepted')">Accept</button>
+                          <button class="btn-reject" onclick="updateIssue(${issue.id}, 'Rejected')">Reject</button>
+                      </div>
+                      <button class="btn-resolve" onclick="updateIssue(${issue.id}, 'Resolved')">Mark as Resolved</button>
+                  </div>
+              `;
+              grid.appendChild(card);
+          });
+      }
+
+      // 5. Send Updates to Server
+      async function updateIssue(id, newStatus) {
+          const etaInput = document.getElementById(`eta-${id}`).value || "No ETA Provided";
+          
+          await fetch("/update-issue", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: id, status: newStatus, eta: etaInput })
+          });
+          
+          // Re-fetch to update the UI
+          fetchGovIssues();
+      }
+      function openImage(src) {
+    document.getElementById("imgModal").style.display = "flex";
+    document.getElementById("modalImg").src = src;
+}
+
+function closeImage() {
+    document.getElementById("imgModal").style.display = "none";
+}
+  </script>
+  <!-- ✅ ADD HERE -->
+<div id="imgModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:2000;">
+    <span onclick="closeImage()" style="position:absolute; top:20px; right:40px; font-size:30px; color:white; cursor:pointer;">&times;</span>
+    <img id="modalImg" style="max-width:90%; max-height:90%; border-radius:10px;">
+</div>
+</body>
+</html>

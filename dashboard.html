@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Kolhapur - Command Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="dashboard-body" onload="initDashboard()">
+
+  <nav class="dash-sidebar">
+    <div class="dash-logo">
+      <i class="ph-fill ph-globe-hemisphere-west"></i>
+      <span>KOLHAPUR</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/"><i class="ph ph-house"></i> City Home</a></li>
+      <li><a href="/dashboard-page" class="active"><i class="ph ph-radar"></i> Report Issues</a></li>
+      <li><a href="#" onclick="showLeaderboard()"><i class="ph ph-trophy"></i> Leaderboard</a></li>
+    </ul>
+
+    <div class="gamification-card">
+      <p class="points-label">Citizen Points</p>
+      <h3 id="user-points">-- 🏆</h3>
+      <div class="level-badge" id="user-level">Loading...</div>
+      <div class="progress-container">
+          <div class="progress-bar" id="user-progress" style="width: 0%;"></div>
+      </div>
+      <p class="next-level-text" id="next-level-text">-- pts to next level</p>
+    </div>
+  </nav>
+
+  <main class="dash-main">
+    <header class="main-header">
+      <h1>Smart Report Engine <i class="ph-fill ph-sparkle" style="color: #22c55e;"></i></h1>
+      <p>Use AI, Maps, and Voice to report civic issues instantly.</p>
+    </header>
+
+    <div class="advanced-report-box">
+      
+      <div class="upload-dropzone" id="dropzone" onclick="document.getElementById('image-upload').click()">
+        <i class="ph ph-upload-simple"></i> 
+        <p>Click to upload image evidence</p> 
+        <input type="file" id="image-upload" hidden accept="image/*" onchange="previewImage(event)">
+        <img id="image-preview" src="" alt="Preview" style="display: none;" onerror="this.style.display='none';">
+      </div>
+
+      <select id="issue-category" class="custom-select">
+        <option value="" disabled selected>Select Issue Category...</option>
+        <optgroup label="🚨 Major Issues (High Priority)">
+            <option value="Water Supply">Water Supply Problems</option>
+            <option value="Sewage & Drainage">Sewage & Drainage</option>
+            <option value="Electricity">Electricity Issues</option>
+            <option value="Fire Hazards">Fire Hazards</option>
+            <option value="Flooding">Flooding / Waterlogging</option>
+            <option value="Public Safety">Public Safety Issues</option>
+            <option value="Health & Sanitation">Health & Sanitation</option>
+        </optgroup>
+        <optgroup label="⚠️ Medium Issues (Moderate Priority)">
+            <option value="Road Damage">Road Damage / Potholes</option>
+            <option value="Streetlight">Streetlight Issues</option>
+            <option value="Traffic & Signals">Traffic & Signals</option>
+            <option value="Encroachment">Illegal Activities / Encroachment</option>
+            <option value="Public Transport">Public Transport Problems</option>
+            <option value="Parking">Parking Issues</option>
+            <option value="CCTV">CCTV / Surveillance Issues</option>
+        </optgroup>
+        <optgroup label="🔧 Basic Issues (Low Priority)">
+            <option value="Garbage">Garbage & Waste Management</option>
+            <option value="Infrastructure">Public Infrastructure Damage</option>
+            <option value="Stray Animals">Stray Animals</option>
+            <option value="Noise Pollution">Noise Pollution</option>
+            <option value="Gov Facility">Government Facility Issues</option>
+            <option value="Network">Network / Internet Issues</option>
+            <option value="Network">Other</option>
+        </optgroup>
+      </select>
+
+      <div class="location-wrapper">
+        <div class="location-bar">
+          <input type="text" id="location-data" placeholder="📍 Click anywhere on the map below to set the issue location..." readonly style="width: 100%;">
+        </div>
+        <div id="kolhapur-map" class="interactive-map"></div>
+      </div>
+
+      <div class="text-area-wrapper">
+        <textarea id="issue-desc" placeholder="Provide extra details (optional)..."></textarea>
+        <button class="mic-btn" id="mic-btn" onclick="startDictation()" title="Speak your issue"><i class="ph-fill ph-microphone"></i></button>
+      </div>
+
+      <button class="submit-btn" onclick="submitIssue()">Transmit to City AI <i class="ph ph-paper-plane-right"></i></button>
+      <p id="dashboard-msg" class="form-msg"></p>
+    </div>
+  </main>
+
+  <aside class="dash-right">
+    <h2><i class="ph ph-activity"></i> Live City Pulse</h2>
+    <div id="issues-list" class="live-feed-grid"></div>
+  </aside>
+
+  <div id="leaderboard-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content">
+          <span class="close-btn" onclick="closeLeaderboard()">&times;</span>
+          <h2><i class="ph-fill ph-trophy" style="color: #ffd700;"></i> Top Citizens</h2>
+          <ul id="leaderboard-list" class="leaderboard-list"></ul>
+      </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
