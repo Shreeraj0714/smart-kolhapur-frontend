@@ -2,10 +2,12 @@
 // 🔗 NAVIGATION & GOV LOGIN
 // =============================
 
-function goSignup() { window.location.href = "/signup-page"; }
-function goLogin() { window.location.href = "/login-page"; }
-function goDashboard() { window.location.href = "/dashboard-page"; }
-function goGovLogin() { window.location.href = "/gov-dashboard"; }
+const BASE_URL = "https://smart-kolhapur-backend.onrender.com";
+
+function goSignup() { window.location.href = "signup.html"; }
+function goLogin() { window.location.href = "login.html"; }
+function goDashboard() { window.location.href = "dashboard.html"; }
+function goGovLogin() { window.location.href = "gov-dashboard.html"; }
 
 // =============================
 // 🔐 AUTHENTICATION
@@ -23,7 +25,7 @@ async function signup() {
         return;
     }
 
-    const res = await fetch("/signup", {
+    const res = await fetch(BASE_URL + "/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone, email, password })
@@ -39,7 +41,7 @@ async function login() {
     const password = document.getElementById("password").value;
     const msg = document.getElementById("msg");
 
-    const res = await fetch("/login", {
+    const res = await fetch(BASE_URL + "/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
@@ -178,7 +180,7 @@ async function initDashboard() {
     loadIssues().catch(err => console.error("Could not load issues:", err));
 
     try {
-        const res = await fetch("/get-user");
+        const res = await fetch(BASE_URL + "/get-user");
         if (res.ok) {
             const data = await res.json();
             updateGamificationUI(data.points !== undefined ? data.points : 10); 
@@ -194,7 +196,7 @@ async function initDashboard() {
 
 async function deleteIssue(id) {
     if(!confirm("Are you sure you want to delete this report?")) return;
-    await fetch(`/delete-issue/${id}`, { method: 'DELETE' });
+    await fetch(`${BASE_URL}/delete-issue/${id}`, { method: 'DELETE' });
     loadIssues();
 }
 
@@ -237,7 +239,7 @@ async function submitIssue() {
     setTimeout(async () => {
         msgBox.innerText = "✅ Unique issue verified. Sending to Gov AI... 🚀";
         
-        const res = await fetch("/report-issue", {
+        const res = await fetch(BASE_URL + "/report-issue", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ 
@@ -267,7 +269,7 @@ async function submitIssue() {
 // =============================
 
 async function loadIssues() {
-    const res = await fetch("/get-issues");
+    const res = await fetch(BASE_URL + "/get-issues");
     const issues = await res.json();
 
     const list = document.getElementById("issues-list");
@@ -315,7 +317,7 @@ async function showLeaderboard() {
     list.innerHTML = "<li>Loading top citizens... ⏳</li>";
 
     try {
-        const res = await fetch("/leaderboard");
+        const res = await fetch(BASE_URL + "/leaderboard");
         const leaders = await res.json();
         list.innerHTML = "";
 

@@ -54,7 +54,7 @@
   <div id="gov-dashboard-screen" style="display: none;">
       <header class="gov-header">
           <h1>Kolhapur Municipal Corporation - Central Command</h1>
-          <a href="/" style="color: white; text-decoration: none;">Log Out</a>
+          <a href="index.html" style="color: white; text-decoration: none;">Log Out</a>
       </header>
 
       <div class="gov-container">
@@ -71,6 +71,7 @@
   </div>
 
   <script>
+      const BASE_URL = "https://smart-kolhapur-backend.onrender.com";
       let allIssues = [];
 
       // 1. Secure Backend Login
@@ -85,7 +86,7 @@
 
           try {
               // Send credentials to secure backend route we built
-              const res = await fetch("/gov-login-auth", {
+              const res = await fetch(BASE_URL + "/gov-login-auth", {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({ gov_id: govId, password: pass })
@@ -113,7 +114,7 @@
 
       // 2. Fetch Issues from Server
       async function fetchGovIssues() {
-          const res = await fetch("/get-issues");
+          const res = await fetch(BASE_URL + "/get-issues");
           allIssues = await res.json();
           populateAreaFilter();
           renderGovIssues();
@@ -196,7 +197,7 @@ if (issue.image_url && issue.image_url !== "null") {
       async function updateIssue(id, newStatus) {
           const etaInput = document.getElementById(`eta-${id}`).value || "No ETA Provided";
           
-          await fetch("/update-issue", {
+          await fetch(BASE_URL + "/update-issue", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ id: id, status: newStatus, eta: etaInput })
